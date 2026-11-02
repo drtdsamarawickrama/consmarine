@@ -141,7 +141,7 @@ export default function WhyPage() {
                     <div className="flex items-center gap-2.5 text-aqua">
                       <Anchor size={20} className="shrink-0" />
                       <span className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                        4 Major
+                        5 Major
                       </span>
                     </div>
                     <div className="mt-2 text-xs font-semibold text-aqua-light">

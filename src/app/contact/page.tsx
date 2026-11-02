@@ -58,7 +58,7 @@ export default function ContactPage() {
                       Sri Lanka
                     </p>
                     <p className="text-xs text-graphite/70 mt-0.5">
-                      Strategic maritime coverage for Colombo, Hambantota, Galle
+                      Strategic maritime coverage for Colombo, Hambantota, Galle, Norochcholai
                       &amp; Trincomalee.
                     </p>
                   </div>
