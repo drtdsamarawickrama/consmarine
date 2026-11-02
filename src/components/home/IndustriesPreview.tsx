@@ -24,7 +24,7 @@ const sectors = [
   {
     title: "Ship Operators",
     description:
-      "Ensuring operational readiness, compliance audits, and rapid 24/7 technical assistance.",
+      "Ensuring operational readiness, compliance audits, and rapid 24/7 marine consultancy assistance.",
     image: "/images/services/marine-warranty.jpg",
     icon: Anchor,
   },
@@ -45,7 +45,7 @@ const sectors = [
   {
     title: "P&I Clubs",
     description:
-      "Independent condition surveys, cargo dispute evaluations, and reliable technical reporting.",
+      "Independent condition surveys, cargo dispute evaluations, and reliable consultancy reporting.",
     image: "/images/services/pi-survey.jpg",
     icon: Handshake,
   },

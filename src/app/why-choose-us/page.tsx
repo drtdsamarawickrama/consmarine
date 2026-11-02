@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = {
   title: "Why Choose Us",
   description:
-    "Discover why international shipowners, charterers, and marine insurers trust Constellation Marine for independent surveying and technical consultancy.",
+    "Discover why international shipowners, charterers, and marine insurers trust Constellation Marine for independent surveying and marine consultancy.",
 };
 
 const portHubs = [
@@ -49,6 +49,13 @@ const portHubs = [
     coords: "08° 34' N, 81° 14' E",
     desc: "One of the world's finest natural sheltered harbors, perfectly equipped for long-term vessel layups, heavy salvage support, and ship-to-ship transfers.",
     coverage: "Protected natural waters & sheltered anchorage berths",
+  },
+  {
+    name: "Norochcholai Port",
+    badge: "Energy & Bulk Terminal",
+    coords: "08° 01' N, 79° 43' E",
+    desc: "Dedicated deep-water coal jetty and offshore anchorage on the northwestern maritime corridor, specialized in heavy bulk carrier discharge, draft surveys, and bunker monitoring.",
+    coverage: "Northwestern coastal corridor & offshore anchorage watch",
   },
 ];
 
@@ -206,7 +213,7 @@ export default function WhyPage() {
                         </span>
                       </div>
                       <p className="mt-1 text-[11px] text-silver leading-snug">
-                        Immediate surveyor mobilization across Colombo, Hambantota, Galle, and Trincomalee.
+                        Immediate surveyor mobilization across Colombo, Hambantota, Galle, Trincomalee, and Norochcholai.
                       </p>
                     </div>
                   </div>
@@ -215,14 +222,14 @@ export default function WhyPage() {
             </div>
           </div>
 
-          {/* Bottom Tier: 4 Major Commercial Ports Grid */}
+          {/* Bottom Tier: 5 Major Commercial Ports Grid */}
           <div className="mt-16 lg:mt-20">
             <Reveal variant="heading">
               <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
                   <h3 className="text-xl font-bold uppercase tracking-wider text-white flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-aqua" />
-                    Four Principal Commercial Ports
+                    Five Principal Commercial Ports
                   </h3>
                   <p className="mt-1 text-xs text-silver">
                     Strategic coastal footprint ensuring rapid on-site surveyor availability
@@ -234,7 +241,7 @@ export default function WhyPage() {
               </div>
             </Reveal>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {portHubs.map((hub, idx) => (
                 <Reveal key={hub.name} variant="card" delay={0.08 * (idx + 1)}>
                   <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-aqua/15 bg-deep-ocean/45 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-aqua/50 hover:bg-deep-ocean/80 hover:shadow-[0_12px_35px_rgba(73,197,229,0.15)]">

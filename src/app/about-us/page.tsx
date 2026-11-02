@@ -29,7 +29,7 @@ import {
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "About Constellation Marine Consultant Services (Pvt) Ltd (CMCS). Independent marine surveying, technical consultancy, vision, mission, and leadership.",
+    "About Constellation Marine Consultant Services (Pvt) Ltd (CMCS). Independent marine surveying, marine consultancy, vision, mission, and leadership.",
 };
 
 const values = [
@@ -38,7 +38,7 @@ const values = [
     desc: "Uncompromising objectivity protecting our clients' true interests in every survey and report.",
   },
   {
-    title: "Technical Precision",
+    title: "Professional Precision",
     desc: "Meticulous documentation and adherence to international maritime classification standards.",
   },
   {
@@ -223,66 +223,84 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3 items-stretch">
             {/* Vision */}
-            <Reveal variant="card" className="h-full">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex flex-col p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                  <Compass size={28} />
+            <Reveal variant="card" className="h-full flex flex-col">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+                <div>
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Compass size={28} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
+                    Our Vision
+                  </h3>
+                  <p
+                    className="mt-4 text-sm leading-relaxed text-silver text-justify [text-align-last:left]"
+                    style={{ textAlign: "justify", textJustify: "inter-word" }}
+                  >
+                    {vision}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
-                  Our Vision
-                </h3>
-                <p
-                  className="mt-4 text-sm leading-relaxed text-silver text-justify [text-align-last:left]"
-                  style={{ textAlign: "justify", textJustify: "inter-word" }}
-                >
-                  {vision}
-                </p>
+                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                  <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
+                  <span>Global Benchmark in Marine Consultancy</span>
+                </div>
               </div>
             </Reveal>
 
             {/* Mission */}
-            <Reveal variant="card" delay={0.09} className="h-full">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex flex-col p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                  <Target size={28} />
+            <Reveal variant="card" delay={0.09} className="h-full flex flex-col">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+                <div>
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Target size={28} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
+                    Our Mission
+                  </h3>
+                  <p
+                    className="mt-4 text-sm leading-relaxed text-silver text-justify [text-align-last:left]"
+                    style={{ textAlign: "justify", textJustify: "inter-word" }}
+                  >
+                    {mission}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
-                  Our Mission
-                </h3>
-                <p
-                  className="mt-4 text-sm leading-relaxed text-silver text-justify [text-align-last:left]"
-                  style={{ textAlign: "justify", textJustify: "inter-word" }}
-                >
-                  {mission}
-                </p>
+                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                  <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
+                  <span>24/7 Independent Maritime Solutions</span>
+                </div>
               </div>
             </Reveal>
 
             {/* Values */}
-            <Reveal variant="card" delay={0.18} className="h-full">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex flex-col p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                  <Gem size={28} />
+            <Reveal variant="card" delay={0.18} className="h-full flex flex-col">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+                <div>
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Gem size={28} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
+                    Our Values
+                  </h3>
+                  <div className="mt-4 space-y-3">
+                    {values.map((v) => (
+                      <div
+                        key={v.title}
+                        className="border-b border-aqua/10 pb-2.5 last:border-0 last:pb-0"
+                      >
+                        <strong className="block text-xs font-bold text-white">
+                          {v.title}
+                        </strong>
+                        <span className="text-[11px] text-silver leading-tight block mt-0.5">
+                          {v.desc}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
-                  Our Values
-                </h3>
-                <div className="mt-4 space-y-3">
-                  {values.map((v) => (
-                    <div
-                      key={v.title}
-                      className="border-b border-aqua/10 pb-2.5 last:border-0 last:pb-0"
-                    >
-                      <strong className="block text-xs font-bold text-white">
-                        {v.title}
-                      </strong>
-                      <span className="text-[11px] text-silver leading-tight block mt-0.5">
-                        {v.desc}
-                      </span>
-                    </div>
-                  ))}
+                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                  <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
+                  <span>Upholding Highest Ethical Standards</span>
                 </div>
               </div>
             </Reveal>

@@ -32,7 +32,7 @@ export default function ContactCTA() {
 
               <p className="mt-4 text-base leading-relaxed text-[#cbd5e1]">
                 Get in touch with our team of certified marine surveyors and
-                consultants for independent, accurate, and rapid technical
+                consultants for independent, accurate, and rapid marine consultancy
                 assessments worldwide.
               </p>
 

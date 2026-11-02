@@ -17,7 +17,7 @@ export default function GalleryPreview() {
             theme="light"
             eyebrow="Projects & Gallery"
             title="Our Work"
-            description="A glimpse into our marine surveying assignments, vessel inspections, cargo monitoring, and technical operations."
+            description="A glimpse into our marine surveying assignments, vessel inspections, cargo monitoring, and marine consultancy operations."
           />
           <Link
             href="/gallery"

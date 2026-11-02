@@ -17,7 +17,7 @@ export default function GalleryPage() {
         title="Our Gallery"
         eyebrow="Visual Portfolio"
         subtitle="A Glimpse into Our Marine Surveys, Inspections, and Global Maritime Operations."
-        image="/images/gallery/g1.jpeg"
+        image="/images/gallery/gallery-cover.jpg"
         breadcrumbs={[{ label: "Gallery" }]}
       />
 

@@ -123,7 +123,7 @@ export default async function ServiceDetail({
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 size={16} className="text-aqua shrink-0 mt-0.5" />
-                    <span>Rapid delivery of preliminary findings followed by full technical report</span>
+                    <span>Rapid delivery of preliminary findings followed by comprehensive survey report</span>
                   </li>
                 </ul>
               </div>
@@ -205,12 +205,6 @@ export default async function ServiceDetail({
                   className="inline-flex items-center gap-2 rounded-full bg-midnight px-8 py-4 text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-deep-ocean hover:shadow-lg"
                 >
                   Request This Survey <ArrowUpRight size={17} />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-7 py-4 text-sm font-bold text-midnight shadow-xs transition-all duration-300 hover:border-maritime hover:text-maritime"
-                >
-                  Ask Technical Questions
                 </Link>
               </div>
             </div>

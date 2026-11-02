@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import { navigation } from "@/data/navigation";
 import { services } from "@/data/services";
 import { site } from "@/config/site";
-import { Mail, MapPin, Phone, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowUpRight, ShieldCheck, Linkedin } from "lucide-react";
 
 export default function Footer() {
   const popularServices = services.slice(0, 6);
@@ -69,15 +69,33 @@ export default function Footer() {
                 </a>
               ))}
 
-              <a
-                className="flex items-center gap-3 transition-colors hover:text-aqua"
-                href={"mailto:" + site.email}
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-dark/30 text-aqua border border-aqua/20">
-                  <Mail size={15} />
-                </div>
-                <span>{site.email}</span>
-              </a>
+              {site.emails.map((em) => (
+                <a
+                  key={em}
+                  className="flex items-center gap-3 transition-colors hover:text-aqua"
+                  href={"mailto:" + em}
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-dark/30 text-aqua border border-aqua/20">
+                    <Mail size={15} />
+                  </div>
+                  <span className="break-all">{em}</span>
+                </a>
+              ))}
+
+              <div className="pt-2">
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#0077b5]/40 bg-[#0077b5]/15 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#0077b5] hover:bg-[#0077b5] hover:shadow-[0_0_15px_rgba(0,119,181,0.4)]"
+                >
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0077b5] text-white">
+                    <Linkedin size={12} fill="currentColor" />
+                  </div>
+                  <span>Connect on LinkedIn</span>
+                  <ArrowUpRight size={13} className="text-aqua-light" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -127,7 +145,7 @@ export default function Footer() {
                   href="/services"
                   className="inline-flex items-center gap-1 pt-1 text-xs font-bold text-aqua hover:underline"
                 >
-                  View All 17 Services <ArrowUpRight size={13} />
+                  View All Services <ArrowUpRight size={13} />
                 </Link>
               </li>
             </ul>
@@ -159,41 +177,12 @@ export default function Footer() {
               </span>
             </a>
 
-            <div className="mt-4 rounded-xl border border-aqua/20 bg-deep-ocean/40 p-3">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-aqua-light">
-                Strategic Port Corridors
-              </span>
-              <div className="mt-3 flex items-center gap-2">
-                <div className="rounded bg-white p-1">
-                  <Image
-                    src="/images/credentials/sri-lanka-ports-authority1.jpg"
-                    width={55}
-                    height={38}
-                    alt="Sri Lanka Ports Authority"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
-                <div className="rounded bg-white p-1">
-                  <Image
-                    src="/images/credentials/hambantota-port1.png"
-                    width={70}
-                    height={38}
-                    alt="Hambantota International Port"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
-              </div>
-              <p className="mt-2.5 text-xs text-silver leading-relaxed">
-                Operating across Colombo, Galle, and Trincomalee ports.
-              </p>
-            </div>
-
             {/* Sri Lanka Ports Authority (SLPA) Card */}
             <a
               href="https://www.slpa.lk/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 block rounded-xl border border-aqua/20 bg-deep-ocean/40 p-3 transition-all hover:border-aqua/50 hover:bg-deep-ocean/70"
+              className="group mt-3 block rounded-xl border border-aqua/20 bg-deep-ocean/40 p-3 transition-all hover:border-aqua/50 hover:bg-deep-ocean/70"
             >
               <div className="rounded-lg bg-white p-2 flex items-center justify-center">
                 <Image
@@ -209,6 +198,28 @@ export default function Footer() {
                 <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </a>
+
+            {/* Hambantota International Port Group (HIPG) Card */}
+            <a
+              href="https://www.hipg.lk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-3 block rounded-xl border border-aqua/20 bg-deep-ocean/40 p-3 transition-all hover:border-aqua/50 hover:bg-deep-ocean/70"
+            >
+              <div className="rounded-lg bg-white p-2 flex items-center justify-center">
+                <Image
+                  src="/images/credentials/hambantota-port1.png"
+                  width={180}
+                  height={60}
+                  className="h-10 w-auto object-contain mx-auto transition-transform duration-300 group-hover:scale-105"
+                  alt="Hambantota International Port Group (HIPG)"
+                />
+              </div>
+              <div className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-semibold text-aqua-light group-hover:text-white transition-colors">
+                <span>Hambantota International Port (HIPG)</span>
+                <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </a>
           </div>
         </div>
       </Container>
@@ -217,15 +228,26 @@ export default function Footer() {
       <div className="border-t border-aqua/10 bg-[#020a13]">
         <Container className="flex flex-col items-center justify-between gap-3 py-6 text-xs text-mist sm:flex-row">
           <span>
-  © 2021–{new Date().getFullYear()} Constellation Marine Consultant
-  Services (Pvt) Ltd. All rights reserved.
-</span>
-          <div className="flex items-center gap-4 text-[11px]">
+            © 2021–{new Date().getFullYear()} Constellation Marine Consultant
+            Services (Pvt) Ltd. All rights reserved.
+          </span>
+          <div className="flex flex-wrap items-center gap-4 text-[11px]">
             <span className="flex items-center gap-1.5 text-aqua">
               <ShieldCheck size={14} /> Certified Maritime Surveyors
             </span>
             <span className="text-white/20">|</span>
-            <span>Strategic Location: Colombo, Sri Lanka</span>
+            <span>Strategic Location: Sri Lanka</span>
+            <span className="text-white/20">|</span>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#70bfff] hover:text-white transition-colors"
+            >
+              <Linkedin size={12} fill="currentColor" />
+              <span>LinkedIn</span>
+              <ArrowUpRight size={11} />
+            </a>
           </div>
         </Container>
       </div>

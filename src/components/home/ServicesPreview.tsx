@@ -19,7 +19,7 @@ export default function ServicesPreview({ all = false }: { all?: boolean }) {
                 ? "Comprehensive Marine Surveying & Consultancy"
                 : "Our Services"
             }
-            description="Independent inspections, technical consultancy, condition evaluations, and comprehensive marine survey solutions worldwide."
+            description="Independent inspections, marine consultancy, condition evaluations, and comprehensive marine survey solutions worldwide."
             theme="light"
           />
 

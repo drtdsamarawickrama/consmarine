@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageBanner
         title="Contact Us"
         eyebrow="24/7 Global Desk"
-        subtitle="Get in Touch with Our Certified Marine Surveyors and Technical Experts."
+        subtitle="Get in Touch with Our Certified Marine Surveyors and Marine Consultants."
         image="/images/gallery/contact.jpg"
         breadcrumbs={[{ label: "Contact" }]}
       />
@@ -38,7 +38,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-graphite/80">
                   Whether appointing a surveyor for an urgent vessel attendance
-                  or requesting technical advice, our team is accessible 24
+                  or requesting marine consultancy advice, our team is accessible 24
                   hours a day, 7 days a week.
                 </p>
               </div>
@@ -94,15 +94,20 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-maritime">
-                      Survey Appointments Email
+                      Survey &amp; Consultancy Emails
                     </h3>
-                    <a
-                      href={"mailto:" + site.email}
-                      className="mt-1 block text-sm font-semibold text-midnight hover:text-maritime transition-colors"
-                    >
-                      {site.email}
-                    </a>
-                    <span className="text-xs text-graphite/70 mt-0.5 block">
+                    <div className="mt-1 space-y-1">
+                      {site.emails.map((email) => (
+                        <a
+                          key={email}
+                          href={"mailto:" + email}
+                          className="block text-sm font-semibold text-midnight hover:text-maritime transition-colors"
+                        >
+                          {email}
+                        </a>
+                      ))}
+                    </div>
+                    <span className="text-xs text-graphite/70 mt-1 block">
                       Rapid acknowledgment within 60 minutes.
                     </span>
                   </div>

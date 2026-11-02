@@ -53,7 +53,7 @@ const sectorsDetailed = [
     icon: ShieldCheck,
     image: "/images/services/damage-survey-official.jpg",
     summary:
-      "Providing unbiased, evidence-based casualty assessments and technical cause-of-damage determinations.",
+      "Providing unbiased, evidence-based casualty assessments and independent cause-of-damage determinations.",
     solutions: [
       "Hull and machinery damage inspections with forensic evidence",
       "Pre-risk condition evaluations and risk mitigation recommendations",

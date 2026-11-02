@@ -10,13 +10,13 @@ import { ShieldCheck, Clock3, FileCheck2, Anchor } from "lucide-react";
 export const metadata: Metadata = {
   title: "Marine Services | Constellation Marine Consultant Services",
   description:
-    "Explore 17 certified marine inspection, surveying and consultancy services from Constellation Marine Consultant Services (Pvt) Ltd.",
+    "Explore certified marine inspection, surveying and consultancy services from Constellation Marine Consultant Services (Pvt) Ltd.",
 };
 
 const serviceHighlights = [
   {
     icon: Anchor,
-    title: "17 Specialised Services",
+    title: "Specialised Services",
     desc: "CMCS-01 to CMCS-17 covering vessel conditions, cargo holds, warranty, compass & audits.",
   },
   {
@@ -27,7 +27,7 @@ const serviceHighlights = [
   {
     icon: FileCheck2,
     title: "Definitive Deliverables",
-    desc: "Classification-grade technical reports, photographic logs, and verified calculation sheets.",
+    desc: "Classification-grade survey reports, photographic logs, and verified calculation sheets.",
   },
   {
     icon: Clock3,
@@ -83,7 +83,7 @@ export default function ServicesPage() {
               What We Offer
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[#071d33] sm:text-4xl lg:text-5xl leading-tight">
-              Certified Marine Surveys &amp; Technical Inspections
+              Certified Marine Surveys &amp; Consultancy Inspections
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#52677c]">
               Constellation Marine Consultant Services delivers independent, accurate, and prompt marine surveying solutions. Select a service below to review its complete survey scope and deliverables.
