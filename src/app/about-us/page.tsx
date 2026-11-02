@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   Award,
   ArrowRight,
+  ArrowUpRight,
   Clock3,
   ClipboardCheck,
   Globe,
@@ -347,30 +348,45 @@ export default function AboutPage() {
                   {
                     file: "mclarens-maritime-academy.jpg",
                     name: "McLarens Maritime Academy",
+                    href: "https://mma.lk/",
                   },
-                  { file: "lanka-academy.jpg", name: "Lanka Academy" },
+                  {
+                    file: "lanka-academy.jpg",
+                    name: "Lanka Academy",
+                    href: "https://seamatelanka.co.uk/",
+                  },
                   {
                     file: "nautical-institute.jpg",
                     name: "The Nautical Institute",
+                    href: "https://www.nautinst.org/",
                   },
-                ].map(({ file, name }) => (
-                  <div
+                ].map(({ file, name, href }) => (
+                  <a
                     key={file}
-                    className="flex items-center gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5 transition-all duration-300 hover:border-maritime/50 hover:bg-white hover:shadow-xs"
                   >
-                    <div className="relative h-12 w-16 shrink-0 rounded bg-white p-1 border border-stone-200">
-                      <Image
-                        src={"/images/credentials/" + file}
-                        alt={name}
-                        fill
-                        sizes="80px"
-                        className="object-contain"
-                      />
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="relative h-12 w-16 shrink-0 rounded bg-white p-1 border border-stone-200 transition-transform duration-300 group-hover:scale-105">
+                        <Image
+                          src={"/images/credentials/" + file}
+                          alt={name}
+                          fill
+                          sizes="80px"
+                          className="object-contain"
+                        />
+                      </div>
+                      <span className="text-xs font-semibold text-midnight group-hover:text-maritime transition-colors truncate">
+                        {name}
+                      </span>
                     </div>
-                    <span className="text-xs font-semibold text-midnight">
-                      {name}
-                    </span>
-                  </div>
+                    <ArrowUpRight
+                      size={14}
+                      className="text-stone-400 shrink-0 transition-transform duration-300 group-hover:text-maritime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 mr-1"
+                    />
+                  </a>
                 ))}
               </div>
 
