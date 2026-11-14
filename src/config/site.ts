@@ -2,7 +2,7 @@ export const site = {
   name: "Constellation Marine Consultant Services (Pvt) Ltd",
   shortName: "Constellation Marine",
   abbreviation: "CMCS",
-  domain: "consmarinems.com",
+  domain: "constmarine.com",
   email: "info@constmarine.com",
   emails: [
     "const.mcs24x7@gmail.com",

@@ -19,7 +19,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://consmarinems.com"),
+  metadataBase: new URL("https://constmarine.com"),
   title: {
     default: "Constellation Marine | Independent Marine Expertise",
     template: "%s | Constellation Marine",

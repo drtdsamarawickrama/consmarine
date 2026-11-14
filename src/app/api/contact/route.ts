@@ -118,7 +118,7 @@ function buildAutoReplyHtml(d: FormData, year: number): string {
 <tr><td style="background:#071d33;padding:18px 36px;">
   <p style="margin:0;font-size:11px;color:#94a3b8;text-align:center;">
     &copy; ${year} Constellation Marine Consultant Services (Pvt) Ltd &nbsp;&middot;&nbsp; Colombo, Sri Lanka &nbsp;&middot;&nbsp;
-    <a href="https://consmarinems.com" style="color:#70bfff;text-decoration:none;">consmarinems.com</a>
+    <a href="https://constmarine.com" style="color:#70bfff;text-decoration:none;">constmarine.com</a>
   </p>
   <p style="margin:8px 0 0;font-size:10px;color:#64748b;text-align:center;">This is an automated confirmation. Please do not reply to this email.</p>
 </td></tr>
