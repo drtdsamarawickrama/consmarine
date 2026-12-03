@@ -3,6 +3,14 @@
 import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TELEPHONE_REGEX = /^[+\d\s().-]{7,35}$/;
+
+const SUCCESS_MESSAGE =
+  "Thank you for contacting Constellation Marine. Your inquiry has been submitted successfully. Our team will contact you shortly.";
+const GENERIC_ERROR_MESSAGE =
+  "We couldn't send your message right now. Please try again or contact us directly by email.";
+
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -10,28 +18,87 @@ export default function ContactForm() {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
+
     setNotice("");
-    setLoading(true);
+    setOk(false);
+
     const form = e.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
+    const formData = new FormData(form);
+
+    const fullName = String(formData.get("fullName") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const telephone = String(formData.get("telephone") ?? "").trim();
+    const subject = String(formData.get("subject") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const website = String(formData.get("website") ?? "");
+
+    if (fullName.length < 2) {
+      setNotice("Please enter your full name (at least 2 characters).");
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      setNotice("Please enter a valid email address.");
+      return;
+    }
+
+    if (
+      telephone !== "" &&
+      (!TELEPHONE_REGEX.test(telephone) ||
+        telephone.replace(/\D/g, "").length < 6)
+    ) {
+      setNotice("Please enter a valid telephone number.");
+      return;
+    }
+
+    if (subject.length < 2) {
+      setNotice("Please enter a subject for your inquiry.");
+      return;
+    }
+
+    if (message.length < 10) {
+      setNotice("Please enter at least 10 characters in your message.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          fullName,
+          email,
+          telephone,
+          subject,
+          message,
+          website,
+        }),
       });
-      const result = await response.json();
-      if (!response.ok)
-        throw new Error(result.error || "Could not send message.");
-      setNotice(
-        "Thank you! Your message has been sent successfully. Our duty marine surveyor will respond promptly."
-      );
+
+      let result: { success?: boolean; error?: string } | null = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
+
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.error || GENERIC_ERROR_MESSAGE);
+      }
+
+      setNotice(SUCCESS_MESSAGE);
       setOk(true);
       form.reset();
     } catch (err) {
       setOk(false);
-      setNotice(err instanceof Error ? err.message : "Please try again later.");
+      setNotice(
+        err instanceof Error && err.message
+          ? err.message
+          : GENERIC_ERROR_MESSAGE,
+      );
     } finally {
       setLoading(false);
     }
@@ -55,11 +122,11 @@ export default function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        {/* Name */}
+        {/* Full Name */}
         <label className="text-sm font-semibold text-[#10233b]">
           Full Name *
           <input
-            name="name"
+            name="fullName"
             required
             minLength={2}
             maxLength={120}
@@ -69,7 +136,7 @@ export default function ContactForm() {
           />
         </label>
 
-        {/* Email */}
+        {/* Email Address */}
         <label className="text-sm font-semibold text-[#071d33]">
           Email Address *
           <input
@@ -87,7 +154,7 @@ export default function ContactForm() {
         <label className="text-sm font-semibold text-[#071d33]">
           Telephone (with country code)
           <input
-            name="phone"
+            name="telephone"
             type="tel"
             maxLength={35}
             autoComplete="tel"
@@ -102,6 +169,7 @@ export default function ContactForm() {
           <input
             name="subject"
             required
+            minLength={2}
             maxLength={160}
             placeholder="e.g. On-Hire Condition Survey in Colombo"
             className="mt-2 w-full rounded-lg border border-[#e2e8f0] bg-white p-3.5 text-sm text-[#071d33] placeholder-[#94a3b8] outline-none transition focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/20"
@@ -158,6 +226,7 @@ export default function ContactForm() {
       {notice && (
         <div
           role="status"
+          aria-live="polite"
           className={`mt-6 flex items-start gap-3 rounded-xl p-4 text-xs ${
             ok
               ? "border border-emerald-500/30 bg-emerald-950/60 text-emerald-200"
