@@ -66,46 +66,44 @@ export default function GalleryGrid() {
         })}
       </div>
 
-      {/* Editorial Responsive Image Grid — Framed White Tiles */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* Masonry Album — natural aspect ratios, balanced columns */}
+      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4">
         {filteredImages.map((g, i) => (
-          <Reveal
-            key={g.id}
-            variant="image"
-            delay={(i % 4) * 0.075}
-            className="aspect-4/3 min-w-0"
-          >
-            <button
-              onClick={() => setSelected(i)}
-              className="cmcs-card-light group relative h-full w-full overflow-hidden text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maritime"
-              aria-label={`View full size of project image ${i + 1}`}
-            >
-              <Image
-                src={g.src}
-                alt={g.alt}
-                fill
-                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              {/* Subtle cinematic gradient on hover */}
-              <div className="absolute inset-0 bg-linear-to-t from-midnight/85 via-midnight/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div key={g.id} className="mb-5 break-inside-avoid">
+            <Reveal variant="image" delay={(i % 4) * 0.075}>
+              <button
+                onClick={() => setSelected(i)}
+                className="cmcs-card-light group relative block w-full overflow-hidden text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maritime"
+                aria-label={`View full size of project image ${i + 1}`}
+              >
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  width={g.width}
+                  height={g.height}
+                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, (max-width:1280px) 33vw, 25vw"
+                  className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                {/* Subtle cinematic gradient on hover */}
+                <div className="absolute inset-0 bg-linear-to-t from-midnight/85 via-midnight/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-              {/* Hover Caption & Zoom Icon */}
-              <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                <div className="self-end rounded-full bg-white/90 p-2 text-midnight backdrop-blur-md opacity-0 transition-all duration-300 transform -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 shadow-md">
-                  <ZoomIn size={16} />
+                {/* Hover Caption & Zoom Icon */}
+                <div className="absolute inset-0 flex flex-col justify-between p-4">
+                  <div className="-translate-y-1 self-end rounded-full bg-white/90 p-2 text-midnight opacity-0 shadow-md backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <ZoomIn size={16} />
+                  </div>
+                  <div className="translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-aqua/30 bg-midnight/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-aqua-light backdrop-blur-md">
+                      <Camera size={12} /> Marine Operation
+                    </span>
+                    <p className="mt-1.5 line-clamp-2 text-xs font-semibold text-white drop-shadow">
+                      {g.alt}
+                    </p>
+                  </div>
                 </div>
-                <div className="opacity-0 transition-all duration-300 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-midnight/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-aqua-light backdrop-blur-md border border-aqua/30">
-                    <Camera size={12} /> Marine Operation
-                  </span>
-                  <p className="mt-1.5 text-xs font-semibold text-white drop-shadow line-clamp-1">
-                    {g.alt}
-                  </p>
-                </div>
-              </div>
-            </button>
-          </Reveal>
+              </button>
+            </Reveal>
+          </div>
         ))}
       </div>
 
