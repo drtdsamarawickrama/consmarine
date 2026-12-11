@@ -112,11 +112,6 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
       href: "https://seamatelanka.co.uk/",
     },
     {
-      file: null,
-      name: "Seamaid",
-      href: null,
-    },
-    {
       file: "nautical-institute.jpg",
       name: "The Nautical Institute",
       href: "https://www.nautinst.org/",
@@ -127,6 +122,18 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
       href: "https://www.hipg.lk/",
     },
   ];
+
+// EDIT: founder details + photo (put the photo in /public/images/founder/)
+const founder = {
+  name: "Founder Name",
+  role: "Founder & Managing Director",
+  company: "Constellation Marine Consultant Services (Pvt) Ltd",
+  photo: "founder.jpg",
+};
+
+const hasFounderPhoto = fs.existsSync(
+  path.join(process.cwd(), "public", "images", "founder", founder.photo),
+);
 
 // A logo is only rendered when its file exists in /public/images/credentials,
 // otherwise the Award icon fallback is shown (no broken image).
@@ -152,15 +159,15 @@ export default function AboutPage() {
       {/* 1. Company Story & Integrity — Architectural Soft White */}
       <section className="relative isolate py-20 lg:py-28 overflow-hidden bg-[#FAFBFC] text-midnight">
         <Container>
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+          <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
             {/* Left: Offset Photography Frame */}
             <Reveal
               variant="image"
-              className="relative mx-auto w-full max-w-lg lg:max-w-none"
+              className="relative mx-auto w-full max-w-lg lg:h-full lg:max-w-none"
             >
               <div className="absolute -inset-3 rounded-3xl border border-stone-200 bg-stone-100/60 blur-[1px] transform -rotate-1 hidden sm:block" />
 
-              <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-stone-200 shadow-[0_15px_40px_rgba(6,29,50,0.12)]">
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl border border-stone-200 shadow-[0_15px_40px_rgba(6,29,50,0.12)] lg:aspect-auto lg:h-full lg:min-h-[480px]">
                 <Image
                   src="/images/gallery/imgupscaler-enhanced (1).jpg"
                   alt="Constellation Marine vessel operations"
@@ -409,10 +416,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 3. Leadership & Professional Accountability — Architectural Light Stone */}
+      {/* 3. Founder's Message — photo beside the message */}
       <section className="relative isolate py-20 lg:py-28 bg-[#E8EFF1] text-midnight">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_360px] items-start">
+          <div className="grid gap-12 lg:grid-cols-[1fr_320px] items-start">
             <Reveal variant="heading">
               <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-maritime">
                 <span className="h-0.5 w-6 rounded-full bg-maritime" />
@@ -428,90 +435,144 @@ export default function AboutPage() {
               </div>
             </Reveal>
 
-            {/* Credibility and Affiliations Panel */}
+            {/* Founder portrait + short caption */}
             <Reveal
               variant="card"
               delay={0.12}
-              className="rounded-2xl border border-stone-300 bg-white p-7 shadow-[0_10px_30px_rgba(6,29,50,0.08)]"
+              className="mx-auto w-full max-w-sm lg:max-w-none lg:sticky lg:top-28"
             >
-              <h3 className="text-lg font-bold text-midnight flex items-center gap-2">
-                <Award size={20} className="text-maritime" /> Certificates &amp;
-                Recognitions
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-graphite/75">
-                CMCS personnel maintain training credentials and professional
-                associations with recognized maritime and government institutions.
-              </p>
-
-              <div className="mt-5 grid grid-cols-1 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
-                {credentials.map(({ file, name, href }) => {
-                  const content = (
-                    <>
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative flex h-11 w-14 shrink-0 items-center justify-center rounded bg-white p-1 border border-stone-200 transition-transform duration-300 group-hover:scale-105">
-                          {file && hasLogo(file) ? (
-                            <Image
-                              src={"/images/credentials/" + file}
-                              alt={name}
-                              fill
-                              sizes="64px"
-                              className="object-contain p-0.5"
-                            />
-                          ) : (
-                            <Award size={20} className="text-maritime" />
-                          )}
-                        </div>
-                        <span className="text-xs font-semibold text-midnight group-hover:text-maritime transition-colors leading-snug">
-                          {name}
-                        </span>
-                      </div>
-                      {href && (
-                        <ArrowUpRight
-                          size={14}
-                          className="text-stone-400 shrink-0 transition-transform duration-300 group-hover:text-maritime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 mr-1"
-                        />
-                      )}
-                    </>
-                  );
-
-                  return href ? (
-                    <a
-                      key={name}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5 transition-all duration-300 hover:border-maritime/50 hover:bg-white hover:shadow-xs"
-                    >
-                      {content}
-                    </a>
+              <figure className="overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-[0_10px_30px_rgba(6,29,50,0.08)]">
+                <div className="relative aspect-4/5 w-full bg-[#071d33]">
+                  {hasFounderPhoto ? (
+                    <Image
+                      src={"/images/founder/" + founder.photo}
+                      alt={founder.name}
+                      fill
+                      sizes="(max-width:1024px) 90vw, 320px"
+                      className="object-cover object-top"
+                    />
                   ) : (
-                    <div
-                      key={name}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5"
-                    >
-                      {content}
+                    <div className="flex h-full w-full items-center justify-center text-aqua-light">
+                      <Ship size={56} strokeWidth={1.5} />
                     </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 rounded-xl border border-maritime/20 bg-maritime/5 p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-maritime">
-                  <CheckCircle2 size={16} className="text-maritime" />
-                  <span>Licensed Marine Consultancy</span>
+                  )}
+                  <div className="absolute inset-0 bg-linear-to-t from-midnight/30 via-transparent to-transparent" />
                 </div>
-                <p className="mt-1 text-[11px] text-graphite/75">
-                  All inspections adhere to international maritime safety, ISM,
-                  and ISPS frameworks.
-                </p>
-              </div>
+                <figcaption className="border-t border-stone-200 p-5">
+                  <strong className="block text-lg font-extrabold text-midnight">
+                    {founder.name}
+                  </strong>
+                  <span className="mt-0.5 block text-xs font-semibold uppercase tracking-wider text-maritime">
+                    {founder.role}
+                  </span>
+                  <span className="mt-2 block text-xs leading-relaxed text-graphite/75">
+                    {founder.company}
+                  </span>
+                </figcaption>
+              </figure>
             </Reveal>
           </div>
         </Container>
       </section>
 
+      {/* 4. Certificates & Recognitions — all shown in a grid */}
+      <section className="relative isolate py-20 lg:py-24 bg-[#FAFBFC] text-midnight border-t border-stone-200">
+        <Container>
+          <Reveal
+            variant="heading"
+            className="mb-10 w-full max-w-4xl text-left"
+          >
+            <div className="mb-2.5 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-maritime">
+              <span className="h-0.5 w-6 rounded-full bg-maritime" />
+              Credentials
+              <span className="h-0.5 w-6 rounded-full bg-maritime" />
+            </div>
+            <h2 className="flex items-center justify-start gap-3 text-3xl font-extrabold tracking-tight text-midnight sm:text-4xl">
+              <Award size={30} className="shrink-0 text-maritime" />
+              <span>Certificates &amp; Recognitions</span>
+            </h2>
+            <p className="mt-3 max-w-3xl text-left text-sm leading-relaxed text-graphite/75 sm:text-base">
+              CMCS personnel maintain training credentials and professional
+              associations with recognized maritime and government institutions.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {credentials.map(({ file, name, href }, i) => {
+              const content = (
+                <>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <div className="relative flex h-14 w-20 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white p-1 transition-transform duration-300 group-hover:scale-105">
+                      {file && hasLogo(file) ? (
+                        <Image
+                          src={"/images/credentials/" + file}
+                          alt={name}
+                          fill
+                          sizes="80px"
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <Award size={22} className="text-maritime" />
+                      )}
+                    </div>
+                    <span className="text-xs font-semibold leading-snug text-midnight transition-colors group-hover:text-maritime">
+                      {name}
+                    </span>
+                  </div>
+                  {href && (
+                    <ArrowUpRight
+                      size={14}
+                      className="mr-1 shrink-0 text-stone-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-maritime"
+                    />
+                  )}
+                </>
+              );
+
+              return (
+                <Reveal
+                  key={name}
+                  variant="card"
+                  delay={(i % 4) * 0.06}
+                  className={`h-full ${
+                    i === credentials.length - 1
+                      ? "lg:col-start-2 xl:col-start-3"
+                      : ""
+                  } ${i === credentials.length - 2 ? "xl:col-start-2" : ""}`}
+                >
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex min-h-24 h-full items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white p-3 shadow-xs transition-all duration-300 hover:border-maritime/50 hover:shadow-md"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="group flex min-h-24 h-full items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white p-3 shadow-xs">
+                      {content}
+                    </div>
+                  )}
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-maritime/20 bg-maritime/5 p-4 text-center">
+            <div className="flex items-center justify-center gap-2 text-xs font-bold text-maritime">
+              <CheckCircle2 size={16} className="text-maritime" />
+              <span>Licensed Marine Consultancy</span>
+            </div>
+            <p className="mt-1 text-[11px] text-graphite/75">
+              All inspections adhere to international maritime safety, ISM, and
+              ISPS frameworks.
+            </p>
+          </div>
+        </Container>
+      </section>
+
       {/* Why Choose Us Strengths */}
-      <WhyPreview full />
+      <WhyPreview full compactHeading />
 
       {/* Concluding CTA */}
       <ContactCTA />
