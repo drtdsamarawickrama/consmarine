@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import Reveal from "@/components/ui/Reveal";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -52,6 +54,89 @@ const values = [
   },
 ];
 
+const visionPillars = [
+  {
+    title: "Integrity",
+    desc: "Honest, independent findings that clients can fully rely on.",
+  },
+  {
+    title: "Precision",
+    desc: "Accurate, thoroughly documented surveys and reports.",
+  },
+  {
+    title: "Reliability",
+    desc: "Consistent, dependable service wherever our clients operate.",
+  },
+];
+
+const credentials: { file: string | null; name: string; href: string | null }[] =
+  [
+    {
+      file: "seamaid-academy.png",
+      name: "Seamaid Academy",
+      href: null,
+    },
+    {
+      file: "sri-lanka-navy.png",
+      name: "Sri Lanka Navy",
+      href: "https://www.navy.lk/",
+    },
+    {
+      file: "sri-lanka-customs.png",
+      name: "Sri Lanka Customs",
+      href: "https://www.customs.gov.lk/",
+    },
+    {
+      file: null,
+      name: "Department of Immigration and Emigration (Agamana Viganana)",
+      href: "https://www.immigration.gov.lk/",
+    },
+    {
+      file: "ceylon-chamber1.png",
+      name: "Ceylon Chamber of Commerce",
+      href: "https://www.chamber.lk/",
+    },
+    {
+      file: "sri-lanka-ports-authority1.jpg",
+      name: "Sri Lanka Ports Authority",
+      href: "https://www.slpa.lk/",
+    },
+    {
+      file: "mclarens-maritime-academy.jpg",
+      name: "McLarens",
+      href: "https://mma.lk/",
+    },
+    {
+      file: "lanka-academy.jpg",
+      name: "Lanka Academy of Technology",
+      href: "https://seamatelanka.co.uk/",
+    },
+    {
+      file: null,
+      name: "Seamaid",
+      href: null,
+    },
+    {
+      file: "nautical-institute.jpg",
+      name: "The Nautical Institute",
+      href: "https://www.nautinst.org/",
+    },
+    {
+      file: "hambantota-port1.png",
+      name: "Hambantota Port Authority",
+      href: "https://www.hipg.lk/",
+    },
+  ];
+
+// A logo is only rendered when its file exists in /public/images/credentials,
+// otherwise the Award icon fallback is shown (no broken image).
+function hasLogo(file: string | null) {
+  if (!file) return false;
+  return fs.existsSync(
+    path.join(process.cwd(), "public", "images", "credentials", file),
+  );
+}
+
 export default function AboutPage() {
   return (
     <main className="bg-soft-white text-midnight">
@@ -67,7 +152,7 @@ export default function AboutPage() {
       {/* 1. Company Story & Integrity — Architectural Soft White */}
       <section className="relative isolate py-20 lg:py-28 overflow-hidden bg-[#FAFBFC] text-midnight">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
             {/* Left: Offset Photography Frame */}
             <Reveal
               variant="image"
@@ -114,7 +199,7 @@ export default function AboutPage() {
                 Committed to Excellence in Marine Consultancy
               </h2>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#52677c]">
+              <div className="mt-5 space-y-3.5 text-[15px] sm:text-base leading-[1.75] text-[#52677c]">
                 {aboutParagraphs.map((paragraph, index) => (
                   <p
                     key={index}
@@ -165,7 +250,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <strong className="block text-2xl font-extrabold text-[#071d33] sm:text-3xl">
-                    100+
+                    1,000+
                   </strong>
                   <span className="text-xs font-semibold text-[#52677c]">
                     Projects Completed
@@ -224,13 +309,13 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <div className="grid gap-8 md:grid-cols-3 items-stretch">
+          <div className="grid gap-6 lg:gap-8 md:grid-cols-3 items-stretch">
             {/* Vision */}
             <Reveal variant="card" className="h-full flex flex-col">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
                 <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                    <Compass size={28} />
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Compass size={26} />
                   </div>
                   <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
                     Our Vision
@@ -241,8 +326,23 @@ export default function AboutPage() {
                   >
                     {vision}
                   </p>
+                  <div className="mt-5 space-y-3">
+                    {visionPillars.map((p) => (
+                      <div
+                        key={p.title}
+                        className="border-b border-aqua/10 pb-2.5 last:border-0 last:pb-0"
+                      >
+                        <strong className="block text-xs font-bold text-white">
+                          {p.title}
+                        </strong>
+                        <span className="text-[11px] text-silver leading-relaxed block mt-0.5">
+                          {p.desc}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                <div className="mt-6 pt-4 border-t border-aqua/15 flex items-center gap-2 text-xs font-semibold text-aqua-light">
                   <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
                   <span>Global Benchmark in Marine Consultancy</span>
                 </div>
@@ -251,10 +351,10 @@ export default function AboutPage() {
 
             {/* Mission */}
             <Reveal variant="card" delay={0.09} className="h-full flex flex-col">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
                 <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                    <Target size={28} />
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Target size={26} />
                   </div>
                   <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
                     Our Mission
@@ -266,7 +366,7 @@ export default function AboutPage() {
                     {mission}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                <div className="mt-6 pt-4 border-t border-aqua/15 flex items-center gap-2 text-xs font-semibold text-aqua-light">
                   <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
                   <span>24/7 Independent Maritime Solutions</span>
                 </div>
@@ -275,10 +375,10 @@ export default function AboutPage() {
 
             {/* Values */}
             <Reveal variant="card" delay={0.18} className="h-full flex flex-col">
-              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+              <div className="cmcs-card-dark cmcs-dark-card group relative flex h-full flex-col justify-between rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
                 <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
-                    <Gem size={28} />
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg border border-[#70bfff]/45 bg-[#12476b] text-[#70bfff]">
+                    <Gem size={26} />
                   </div>
                   <h3 className="text-2xl font-bold text-white group-hover:text-aqua-light transition-colors">
                     Our Values
@@ -292,14 +392,14 @@ export default function AboutPage() {
                         <strong className="block text-xs font-bold text-white">
                           {v.title}
                         </strong>
-                        <span className="text-[11px] text-silver leading-tight block mt-0.5">
+                        <span className="text-[11px] text-silver leading-relaxed block mt-0.5">
                           {v.desc}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="mt-6 pt-4 border-t border-aqua/10 flex items-center gap-2 text-xs font-semibold text-aqua-light">
+                <div className="mt-6 pt-4 border-t border-aqua/15 flex items-center gap-2 text-xs font-semibold text-aqua-light">
                   <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
                   <span>Upholding Highest Ethical Standards</span>
                 </div>
@@ -316,7 +416,7 @@ export default function AboutPage() {
             <Reveal variant="heading">
               <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] text-maritime">
                 <span className="h-0.5 w-6 rounded-full bg-maritime" />
-                Executive Leadership
+                Founder&apos;s Message
               </div>
               <h2 className="text-3xl font-extrabold tracking-tight text-midnight sm:text-4xl">
                 Guiding with Experience and Vision
@@ -335,59 +435,64 @@ export default function AboutPage() {
               className="rounded-2xl border border-stone-300 bg-white p-7 shadow-[0_10px_30px_rgba(6,29,50,0.08)]"
             >
               <h3 className="text-lg font-bold text-midnight flex items-center gap-2">
-                <Award size={20} className="text-maritime" /> Verified
-                Credentials
+                <Award size={20} className="text-maritime" /> Certificates &amp;
+                Recognitions
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-graphite/75">
                 CMCS personnel maintain training credentials and professional
-                associations with recognized maritime institutions.
+                associations with recognized maritime and government institutions.
               </p>
 
-              <div className="mt-6 space-y-3">
-                {[
-                  {
-                    file: "mclarens-maritime-academy.jpg",
-                    name: "McLarens Maritime Academy",
-                    href: "https://mma.lk/",
-                  },
-                  {
-                    file: "lanka-academy.jpg",
-                    name: "Lanka Academy",
-                    href: "https://seamatelanka.co.uk/",
-                  },
-                  {
-                    file: "nautical-institute.jpg",
-                    name: "The Nautical Institute",
-                    href: "https://www.nautinst.org/",
-                  },
-                ].map(({ file, name, href }) => (
-                  <a
-                    key={file}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5 transition-all duration-300 hover:border-maritime/50 hover:bg-white hover:shadow-xs"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="relative h-12 w-16 shrink-0 rounded bg-white p-1 border border-stone-200 transition-transform duration-300 group-hover:scale-105">
-                        <Image
-                          src={"/images/credentials/" + file}
-                          alt={name}
-                          fill
-                          sizes="80px"
-                          className="object-contain"
-                        />
+              <div className="mt-5 grid grid-cols-1 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+                {credentials.map(({ file, name, href }) => {
+                  const content = (
+                    <>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="relative flex h-11 w-14 shrink-0 items-center justify-center rounded bg-white p-1 border border-stone-200 transition-transform duration-300 group-hover:scale-105">
+                          {file && hasLogo(file) ? (
+                            <Image
+                              src={"/images/credentials/" + file}
+                              alt={name}
+                              fill
+                              sizes="64px"
+                              className="object-contain p-0.5"
+                            />
+                          ) : (
+                            <Award size={20} className="text-maritime" />
+                          )}
+                        </div>
+                        <span className="text-xs font-semibold text-midnight group-hover:text-maritime transition-colors leading-snug">
+                          {name}
+                        </span>
                       </div>
-                      <span className="text-xs font-semibold text-midnight group-hover:text-maritime transition-colors truncate">
-                        {name}
-                      </span>
+                      {href && (
+                        <ArrowUpRight
+                          size={14}
+                          className="text-stone-400 shrink-0 transition-transform duration-300 group-hover:text-maritime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 mr-1"
+                        />
+                      )}
+                    </>
+                  );
+
+                  return href ? (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5 transition-all duration-300 hover:border-maritime/50 hover:bg-white hover:shadow-xs"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={name}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-stone-200 bg-[#FAFBFC] p-2.5"
+                    >
+                      {content}
                     </div>
-                    <ArrowUpRight
-                      size={14}
-                      className="text-stone-400 shrink-0 transition-transform duration-300 group-hover:text-maritime group-hover:translate-x-0.5 group-hover:-translate-y-0.5 mr-1"
-                    />
-                  </a>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-6 rounded-xl border border-maritime/20 bg-maritime/5 p-4">

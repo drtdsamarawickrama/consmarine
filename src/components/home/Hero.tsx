@@ -29,7 +29,7 @@ const slides: HeroSlide[] = [
       "Providing reliable marine consultancy and surveying services worldwide, backed by independent expertise, professional integrity, and a commitment to excellence.",
   },
   {
-    image: "/images/hero/ship.webp",
+    image: "/images/hero/hero-maritime-2.jpg",
     eyebrow: "Worldwide Reach • Reliable Marine Solutions",
     firstLine: "Independent Marine",
     secondLine: "Expertise & Support",
@@ -118,7 +118,7 @@ export default function Hero() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
-    }, 7000);
+    }, 4000);
 
     return () => window.clearInterval(timer);
   }, []);

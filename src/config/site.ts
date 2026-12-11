@@ -5,9 +5,9 @@ export const site = {
   domain: "constmarine.com",
   email: "info@constmarine.com",
   emails: [
-    "const.mcs24x7@gmail.com",
     "info@constmarine.com",
     "thilina@constmarine.com",
+    "const.mcs24x7@gmail.com",
   ],
   phones: ["+94 77 589 4486", "+94 75 989 4486"],
   linkedin: "https://www.linkedin.com/company/109032350/",

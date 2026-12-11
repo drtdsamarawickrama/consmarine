@@ -5,7 +5,7 @@ export const aboutParagraphs = [
   "At CMCS, every survey matters, every detail counts, and every client relationship is built on trust. Wherever your maritime operations take you, we are committed to delivering independent expertise and dependable solutions—anytime, anywhere.",
 ];
 export const vision =
-  "To be a globally recognized and trusted leader in independent marine surveying and consultancy, setting benchmarks for consultancy excellence, professional integrity, and service reliability while contributing to a safer, more transparent, and more dependable maritime industry.";
+  "To be a globally recognized leader in independent marine surveying and consultancy, setting benchmarks for integrity, precision, and reliability.";
 export const mission =
   "At Constellation Marine Consultant Services (Pvt) Ltd (CMCS), our mission is to deliver independent, accurate, and reliable marine surveying and consultancy services in accordance with applicable international standards and industry best practices. We are committed to safeguarding our clients’ operational, commercial, and legal interests through marine consultancy expertise, impartial assessments, and timely reporting, while upholding the highest standards of integrity, safety, and professionalism. Through experienced personnel, continuous improvement, and 24/7 global availability, we strive to provide dependable marine solutions and build lasting client relationships based on trust and excellence.";
 export const chairmanMessage = [
