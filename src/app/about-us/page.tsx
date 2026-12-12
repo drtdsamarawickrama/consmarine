@@ -72,8 +72,8 @@ const visionPillars = [
 const credentials: { file: string | null; name: string; href: string | null }[] =
   [
     {
-      file: "seamaid-academy.png",
-      name: "Seamaid Academy",
+      file: "cmet-academy.png",
+      name: "CMET Academy",
       href: null,
     },
     {
@@ -87,7 +87,7 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
       href: "https://www.customs.gov.lk/",
     },
     {
-      file: null,
+      file: "sri-lanka-immigration.png",
       name: "Department of Immigration and Emigration",
       href: "https://www.immigration.gov.lk/",
     },
