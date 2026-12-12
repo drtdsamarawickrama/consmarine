@@ -88,7 +88,7 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
     },
     {
       file: null,
-      name: "Department of Immigration and Emigration (Agamana Viganana)",
+      name: "Department of Immigration and Emigration",
       href: "https://www.immigration.gov.lk/",
     },
     {
