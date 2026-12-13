@@ -96,6 +96,26 @@ export default function Footer() {
                   <ArrowUpRight size={13} className="text-aqua-light" />
                 </a>
               </div>
+
+              {/* MarinERP verified supplier badge (dark theme for the dark footer) */}
+              <div className="pt-1">
+                <a
+                  href="https://marinerp.com/companies/constellation-marine-consultant-services-pvt-ltd"
+                  target="_blank"
+                  rel="noopener"
+                  title="MarinERP"
+                  className="inline-block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://marinerp.com/badge/constellation-marine-consultant-services-pvt-ltd.svg?theme=dark"
+                    alt="Constellation Marine Consultant Services Pvt Ltd — Listed on MarinERP"
+                    width={210}
+                    height={56}
+                    style={{ border: 0 }}
+                  />
+                </a>
+              </div>
             </div>
           </div>
 
