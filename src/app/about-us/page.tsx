@@ -125,10 +125,10 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
 
 // EDIT: founder details + photo (put the photo in /public/images/founder/)
 const founder = {
-  name: "Founder Name",
-  role: "Founder & Managing Director",
+  name: "Thilina De Silva",
+  role: "Managing Director Constallation Marine Consultant Services",
   company: "Constellation Marine Consultant Services (Pvt) Ltd",
-  photo: "founder.jpg",
+  photo: "founder.jpeg",
 };
 
 const hasFounderPhoto = fs.existsSync(
