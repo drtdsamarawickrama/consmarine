@@ -126,7 +126,7 @@ const credentials: { file: string | null; name: string; href: string | null }[] 
 // EDIT: founder details + photo (put the photo in /public/images/founder/)
 const founder = {
   name: "Thilina De Silva",
-  role: "Founder, Managing Director Constallation Marine Consultant Services",
+  role: "Founder, Managing Director",
   company: "Constellation Marine Consultant Services (Pvt) Ltd",
   photo: "founder.jpeg",
 };
